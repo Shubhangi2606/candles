@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candlyy by Shubhangi - Handmade Scented Candles</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-candle-holder"></i>
+                <span>Candlyy <span class="logo-byline">by Shubhangi</span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#flavors">Flavors</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search candles..." class="search-input">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <a href="#wishlist" class="wishlist-icon" id="wishlistIcon" title="Wishlist">
+                    <i class="fas fa-heart"></i>
+                    <span class="wishlist-count" id="wishlistCount">0</span>
+                </a>
+                <a href="#cart" class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Handcrafted Scented Candles</h1>
+            <p class="hero-subtitle">Fill your space with warmth, light, and beautiful aromas</p>
+            <a href="#products" class="btn btn-primary">Shop Now</a>
+        </div>
+        <div class="hero-image">
+            <img src="20250806_2333_Aesthetic_Candle_Ambiance_remix_01k208s02dfxfa6w6qgkx5p3xn.webp" alt="Handcrafted Candles" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="trust-badges">
+        <div class="container">
+            <div class="badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>Secure Payment</span>
+            </div>
+            <div class="badge">
+                <i class="fas fa-truck"></i>
+                <span>Free Shipping</span>
+            </div>
+            <div class="badge">
+                <i class="fas fa-heart"></i>
+                <span>Handmade with Love</span>
+            </div>
+            <div class="badge">
+                <i class="fas fa-star"></i>
+                <span>Premium Quality</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">Our Best Sellers</h2>
+            <p class="section-subtitle">Discover our most popular beautifully scented candles</p>
+            
+            
+            <div class="products-wrapper">
+                <button class="carousel-arrow prev" id="prevBtn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be dynamically added here -->
+                </div>
+                <button class="carousel-arrow next" id="nextBtn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Bundle Deals Banner -->
+    <section class="bundle-deals-section">
+        <div class="container">
+            <div class="bundle-deals-banner">
+                <div class="bundle-card">
+                    <div class="bundle-icon">🎁</div>
+                    <div class="bundle-content">
+                        <h3>Buy 3 Get 1 Free!</h3>
+                        <p>Mix and match any 3 candles, get the 4th one absolutely free!</p>
+                        <span class="bundle-badge">Limited Time</span>
+                    </div>
+                </div>
+                <div class="bundle-card">
+                    <div class="bundle-icon">💝</div>
+                    <div class="bundle-content">
+                        <h3>Gift Set Special</h3>
+                        <p>Premium gift set with 5 candles + free gift wrap - Save ₹500!</p>
+                        <span class="bundle-badge">Best Seller</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Recently Viewed Products -->
+    <section class="recently-viewed" id="recentlyViewedSection" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Recently Viewed</h2>
+            <div class="products-grid" id="recentlyViewedGrid">
+                <!-- Recently viewed products will be added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Flavors Section -->
+    <section id="flavors" class="flavors-section">
+        <div class="container">
+            <h2 class="section-title">View All Flavors</h2>
+            <p class="section-subtitle">Explore our extensive collection of scented candles</p>
+            
+            <div class="flavor-categories">
+                <button class="flavor-category-btn active" data-category="flowers">Flowers</button>
+                <button class="flavor-category-btn" data-category="fruits">Fruits</button>
+                <button class="flavor-category-btn" data-category="spices">Spices</button>
+                <button class="flavor-category-btn" data-category="fresh">Fresh & Clean</button>
+                <button class="flavor-category-btn" data-category="special">Special Shapes</button>
+            </div>
+            
+            <div class="flavors-scroll-wrapper">
+                <div class="swipe-indicator left-indicator">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div class="flavors-grid" id="flavorsGrid">
+                    <!-- Flavors will be dynamically added here -->
+                </div>
+                <div class="swipe-indicator right-indicator">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <!-- Selected Flavor Products Section -->
+            <div class="selected-flavor-section" id="selectedFlavorSection" style="display: none;">
+                <div class="selected-flavor-header">
+                    <h3 id="selectedFlavorTitle"></h3>
+                    <button class="close-flavor-section" onclick="closeFlavorSection()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="flavor-products-scroll-wrapper">
+                    <div class="swipe-indicator left-indicator">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="flavor-products-scroll" id="flavorProductsScroll">
+                        <!-- Products will be dynamically added here -->
+                    </div>
+                    <div class="swipe-indicator right-indicator">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Free Gift Section -->
+    <section class="free-gift-section">
+        <div class="container">
+            <div class="gift-banner">
+                <div class="gift-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <div class="gift-text">
+                    <h2>Free Gift with Every Order!</h2>
+                    <p>Get <span class="highlight">3 Mini Glass Smiley Stickers</span> absolutely FREE with every candle purchase!</p>
+                </div>
+                <div class="smiley-display">
+                    <div class="smiley-item">😊</div>
+                    <div class="smiley-item">😄</div>
+                    <div class="smiley-item">😃</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Candlyy</h2>
+                    <p>Welcome to Candlyy, where passion meets craftsmanship. I'm <strong>Shubhangi</strong>, and I'm thrilled to share my handcrafted candles with you! Each candle is carefully handcrafted in small batches using premium soy wax and natural fragrances. I believe in creating more than just candles – I create moments of peace, comfort, and joy.</p>
+                    <p>My commitment to quality means every candle is made with love and attention to detail, ensuring you get a product that not only looks beautiful but fills your space with delightful aromas. Every candle you purchase is personally crafted by me with care and dedication.</p>
+                </div>
+                <div class="about-image">
+                    <img src="collection-aesthetic-candles-each-glass-container-unique-shape-vary-colors-such-as-lavender-green-pink-379557099.webp" alt="About Candlyy" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- A+ Content Section -->
+    <section class="aplus-content">
+        <div class="container">
+            <h2 class="section-title">Why Choose Candlyy?</h2>
+            <p class="section-subtitle">Premium Quality, Handcrafted with Care</p>
+            
+            <!-- Main A+ Grid -->
+            <div class="aplus-grid">
+                <div class="aplus-card">
+                    <img src="1e58b1eb-83e3-4806-b57c-d4bf13d28148.png" alt="Premium Soy Wax" class="aplus-image">
+                    <div class="aplus-content-text">
+                        <h3>Premium Soy Wax</h3>
+                        <p>Our candles are made from 100% natural soy wax, which burns cleaner and longer than paraffin wax. Enjoy a cleaner burn with no harmful toxins.</p>
+                        <ul class="aplus-features">
+                            <li><i class="fas fa-check-circle"></i> Clean burning - no soot or toxins</li>
+                            <li><i class="fas fa-check-circle"></i> Longer lasting - up to 50% longer burn time</li>
+                            <li><i class="fas fa-check-circle"></i> Eco-friendly and biodegradable</li>
+                            <li><i class="fas fa-check-circle"></i> Better scent throw</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="aplus-card">
+                    <img src="spa-composition-with-aroma-oil-diffuser-lamp-candle-blurred-background_169016-38257.avif" alt="Natural Fragrances" class="aplus-image">
+                    <div class="aplus-content-text">
+                        <h3>Natural Fragrances</h3>
+                        <p>We use only premium essential oils and natural fragrances to create our unique scents. Each candle is carefully crafted to provide the perfect aroma.</p>
+                        <ul class="aplus-features">
+                            <li><i class="fas fa-check-circle"></i> Premium essential oils</li>
+                            <li><i class="fas fa-check-circle"></i> Natural, non-toxic scents</li>
+                            <li><i class="fas fa-check-circle"></i> Long-lasting fragrance</li>
+                            <li><i class="fas fa-check-circle"></i> Therapeutic benefits</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="aplus-card">
+                    <img src="decorative-candle-dried-orange-slices-pine-cones_181624-23960.avif" alt="Handcrafted Quality" class="aplus-image">
+                    <div class="aplus-content-text">
+                        <h3>Handcrafted Quality</h3>
+                        <p>Each candle is hand-poured in small batches, ensuring attention to detail and quality. We take pride in creating beautiful, unique candles for your home.</p>
+                        <ul class="aplus-features">
+                            <li><i class="fas fa-check-circle"></i> Hand-poured with care</li>
+                            <li><i class="fas fa-check-circle"></i> Small batch production</li>
+                            <li><i class="fas fa-check-circle"></i> Unique designs</li>
+                            <li><i class="fas fa-check-circle"></i> Quality tested</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional A+ Content Blocks -->
+            <div class="aplus-comparison">
+                <h3 class="aplus-subtitle">Candlyy vs. Regular Candles</h3>
+                <div class="comparison-table-wrapper">
+                    <table class="comparison-table-single">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th class="candlyy-col">Candlyy Candles</th>
+                                <th class="regular-col">Regular Candles</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Wax Type</strong></td>
+                                <td class="candlyy-col">✓ 100% Natural Soy Wax</td>
+                                <td class="regular-col">✗ Paraffin Wax (Petroleum-based)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Fragrances</strong></td>
+                                <td class="candlyy-col">✓ Essential Oil Fragrances</td>
+                                <td class="regular-col">✗ Synthetic Fragrances</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Burn Time</strong></td>
+                                <td class="candlyy-col">✓ 50+ Hours</td>
+                                <td class="regular-col">✗ 30-40 Hours</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quality</strong></td>
+                                <td class="candlyy-col">✓ Handcrafted Quality</td>
+                                <td class="regular-col">✗ Mass Produced</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Packaging</strong></td>
+                                <td class="candlyy-col">✓ Eco-Friendly Packaging</td>
+                                <td class="regular-col">✗ Plastic Packaging</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Benefits Section -->
+            <div class="aplus-benefits">
+                <h3 class="aplus-subtitle">Benefits of Our Candles</h3>
+                <div class="benefits-single-row">
+                    <div class="benefit-item-compact">
+                        <div class="benefit-icon-compact">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="benefit-content-compact">
+                            <h4>Relaxation</h4>
+                            <p>Natural fragrances help reduce stress and promote relaxation.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item-compact">
+                        <div class="benefit-icon-compact">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="benefit-content-compact">
+                            <h4>Eco-Friendly</h4>
+                            <p>100% natural soy wax, renewable and biodegradable.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item-compact">
+                        <div class="benefit-icon-compact">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="benefit-content-compact">
+                            <h4>Home Ambiance</h4>
+                            <p>Transform any space with beautiful scents.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Usage Tips -->
+            <div class="aplus-tips">
+                <h3 class="aplus-subtitle">Candle Care Tips</h3>
+                <div class="tips-single-row">
+                    <div class="tip-item-compact">
+                        <div class="tip-icon-compact">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="tip-content-compact">
+                            <h4>First Burn</h4>
+                            <p>Burn until the entire top layer melts for even burning.</p>
+                        </div>
+                    </div>
+                    <div class="tip-item-compact">
+                        <div class="tip-icon-compact">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <div class="tip-content-compact">
+                            <h4>Trim Wick</h4>
+                            <p>Keep wick trimmed to 1/4 inch before each burn.</p>
+                        </div>
+                    </div>
+                    <div class="tip-item-compact">
+                        <div class="tip-icon-compact">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="tip-content-compact">
+                            <h4>Safety</h4>
+                            <p>Place on heat-resistant surface, away from drafts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Options -->
+    <section class="payment-section" id="paymentSection">
+        <div class="container">
+            <h2 class="section-title">Secure Payment Options</h2>
+            <p class="section-subtitle" style="text-align: center; margin-bottom: 2rem;">Click to enter payment details</p>
+            <div class="payment-methods">
+                <div class="payment-method">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>UPI</span>
+                </div>
+                <div class="payment-method">
+                    <svg width="60" height="40" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="60" height="40" fill="#5F259F" rx="4"/>
+                        <text x="30" y="25" font-size="11" fill="white" text-anchor="middle" font-weight="bold">PhonePe</text>
+                    </svg>
+                    <span>PhonePe</span>
+                </div>
+                <div class="payment-method">
+                    <svg width="60" height="40" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="60" height="40" fill="#4285F4" rx="4"/>
+                        <text x="30" y="25" font-size="12" fill="white" text-anchor="middle" font-weight="bold">GPay</text>
+                    </svg>
+                    <span>Google Pay</span>
+                </div>
+                <div class="payment-method">
+                    <i class="fab fa-cc-paypal"></i>
+                    <span>PayPal</span>
+                </div>
+                <div class="payment-method">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Cards</span>
+                </div>
+            </div>
+            <div class="security-info">
+                <i class="fas fa-lock"></i>
+                <span>All transactions are secured with SSL encryption</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Form Modal -->
+    <div class="payment-form-modal" id="paymentModal">
+        <div class="payment-form-container">
+            <button class="close-payment-form" id="closePaymentForm">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>Select Payment Method</h2>
+            
+            <!-- Payment Options Grid -->
+            <div class="payment-options-grid">
+                <div class="payment-option-card" data-payment="gpay">
+                    <div class="payment-option-icon">
+                        <svg width="40" height="40" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="60" height="40" fill="#4285F4" rx="4"/>
+                            <text x="30" y="25" font-size="12" fill="white" text-anchor="middle" font-weight="bold">GPay</text>
+                        </svg>
+                    </div>
+                    <span>Google Pay</span>
+                </div>
+                <div class="payment-option-card" data-payment="phonepe">
+                    <div class="payment-option-icon">
+                        <svg width="40" height="40" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="60" height="40" fill="#5F259F" rx="4"/>
+                            <text x="30" y="25" font-size="11" fill="white" text-anchor="middle" font-weight="bold">PhonePe</text>
+                        </svg>
+                    </div>
+                    <span>PhonePe</span>
+                </div>
+                <div class="payment-option-card" data-payment="card">
+                    <div class="payment-option-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <span>Card</span>
+                </div>
+                <div class="payment-option-card" data-payment="upi">
+                    <div class="payment-option-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <span>UPI</span>
+                </div>
+            </div>
+            
+            <!-- Direct UPI Payment Section (Always Visible) -->
+            <div class="direct-upi-section">
+                <h3>Direct UPI Payment</h3>
+                <p class="upi-instruction">Copy the UPI ID and pay directly from any UPI app</p>
+                <div class="upi-input-group">
+                    <input type="text" id="directUpiId" value="candlyy@paytm" readonly>
+                    <button type="button" class="upi-copy-btn" onclick="copyDirectUpiId()">
+                        <i class="fas fa-copy"></i> Copy UPI ID
+                    </button>
+                </div>
+                <p class="upi-note">After payment, share the transaction screenshot on WhatsApp</p>
+            </div>
+            
+            <!-- Payment Forms (Hidden by default, shown when option selected) -->
+            <div class="payment-form-wrapper" id="paymentFormWrapper" style="display: none;">
+                <div class="payment-divider">OR</div>
+                
+                <!-- Card Payment Form -->
+                <form id="cardPaymentForm" class="payment-form-content" style="display: none;">
+                    <h3>Card Payment</h3>
+                    <div class="payment-form-group">
+                        <label for="cardName">Cardholder Name</label>
+                        <input type="text" id="cardName" placeholder="John Doe" required>
+                    </div>
+                    <div class="payment-form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                    </div>
+                    <div class="payment-form-row">
+                        <div class="payment-form-group">
+                            <label for="expiryDate">Expiry Date</label>
+                            <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                        </div>
+                        <div class="payment-form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123" maxlength="4" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="payment-form-submit">Proceed to Payment</button>
+                </form>
+                
+                <!-- UPI Payment Form -->
+                <form id="upiPaymentForm" class="payment-form-content" style="display: none;">
+                    <h3>UPI Payment</h3>
+                    <div class="payment-form-group">
+                        <label>UPI ID</label>
+                        <div class="upi-input-group">
+                            <input type="text" id="upiId" placeholder="yourname@upi" value="candlyy@paytm">
+                            <button type="button" class="upi-copy-btn" onclick="copyUpiId()">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <p class="upi-instruction">Send payment to this UPI ID and share the transaction screenshot</p>
+                    </div>
+                    <button type="submit" class="payment-form-submit">Confirm Payment</button>
+                </form>
+                
+                <!-- Google Pay / PhonePe Instructions -->
+                <div id="gpayInstructions" class="payment-form-content" style="display: none;">
+                    <h3>Google Pay Payment</h3>
+                    <div class="payment-instructions">
+                        <p>1. Open Google Pay app</p>
+                        <p>2. Scan the QR code or enter UPI ID: <strong>candlyy@paytm</strong></p>
+                        <p>3. Enter the amount and complete payment</p>
+                        <p>4. Share the transaction screenshot</p>
+                    </div>
+                    <div class="upi-input-group">
+                        <input type="text" value="candlyy@paytm" readonly>
+                        <button type="button" class="upi-copy-btn" onclick="copyDirectUpiId()">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="phonepeInstructions" class="payment-form-content" style="display: none;">
+                    <h3>PhonePe Payment</h3>
+                    <div class="payment-instructions">
+                        <p>1. Open PhonePe app</p>
+                        <p>2. Scan the QR code or enter UPI ID: <strong>candlyy@paytm</strong></p>
+                        <p>3. Enter the amount and complete payment</p>
+                        <p>4. Share the transaction screenshot</p>
+                    </div>
+                    <div class="upi-input-group">
+                        <input type="text" value="candlyy@paytm" readonly>
+                        <button type="button" class="upi-copy-btn" onclick="copyDirectUpiId()">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Order Summary -->
+            <div class="order-summary-section">
+                <h3>Order Summary</h3>
+                <div id="paymentOrderSummary"></div>
+                <div class="order-total">
+                    <strong>Total: ₹<span id="paymentTotal">0</span></strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Quick View Modal -->
+    <div class="quick-view-modal" id="quickViewModal">
+        <div class="quick-view-container">
+            <button class="close-quick-view" id="closeQuickView">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="quick-view-content" id="quickViewContent">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Sidebar -->
+    <div class="wishlist-sidebar" id="wishlistSidebar">
+        <div class="wishlist-header">
+            <h2>My Wishlist</h2>
+            <button class="close-wishlist" id="closeWishlist">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="wishlist-items" id="wishlistItems">
+            <p class="empty-wishlist">Your wishlist is empty</p>
+        </div>
+    </div>
+
+    <!-- Newsletter Popup -->
+    <div class="newsletter-popup" id="newsletterPopup">
+        <div class="newsletter-popup-content">
+            <button class="close-newsletter" id="closeNewsletter">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="newsletter-icon">
+                <i class="fas fa-envelope"></i>
+            </div>
+            <h2>Get 10% Off Your First Order!</h2>
+            <p>Subscribe to our newsletter and receive exclusive offers, new product updates, and candle care tips.</p>
+            <form class="newsletter-form-popup" id="newsletterFormPopup">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit" class="btn btn-primary">Subscribe & Get 10% Off</button>
+            </form>
+            <p class="newsletter-privacy">We respect your privacy. Unsubscribe at any time.</p>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="gift-wrapping-option">
+                <label class="gift-wrap-label">
+                    <input type="checkbox" id="giftWrapping">
+                    <span>Add Gift Wrapping (₹50)</span>
+                    <i class="fas fa-gift"></i>
+                </label>
+                <div class="gift-message-section" id="giftMessageSection" style="display: none;">
+                    <textarea id="giftMessage" placeholder="Add a personalized gift message..." rows="3"></textarea>
+                </div>
+            </div>
+            <div class="cart-total">
+                <span>Subtotal: ₹<span id="cartSubtotal">0</span></span>
+                <span class="gift-wrap-total" id="giftWrapTotal" style="display: none;">Gift Wrap: ₹50</span>
+                <span class="cart-final-total">Total: ₹<span id="cartTotal">0</span></span>
+            </div>
+            <button class="btn btn-checkout" id="checkoutBtn">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Customer Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <p class="section-subtitle">Real reviews from happy customers</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Absolutely love my Candlyy candles! The lavender scent is so calming and the quality is amazing. The free smiley stickers were such a cute bonus!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">P</div>
+                        <div class="author-info">
+                            <h4>Priya Sharma</h4>
+                            <span>Verified Purchase</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Best candles I've ever bought! The heart-shaped ones are perfect for gifting. Fast shipping and beautiful packaging. Highly recommend!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <h4>Anjali Patel</h4>
+                            <span>Verified Purchase</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The vanilla bliss candle fills my entire room with such a warm, cozy fragrance. The burn time is excellent and the quality is top-notch!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">R</div>
+                        <div class="author-info">
+                            <h4>Riya Mehta</h4>
+                            <span>Verified Purchase</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How long do the candles burn?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our candles burn for 40-50 hours depending on the size. Small candles burn for 20-25 hours, medium for 40-50 hours, and large candles for 60-70 hours.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What wax do you use?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We use 100% natural soy wax, which is cleaner burning, longer lasting, and eco-friendly compared to paraffin wax.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How do I care for my candles?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>• First burn: Let candle burn until wax pool reaches edges (2-3 hours)<br>
+                        • Trim wick to 1/4 inch before each burn<br>
+                        • Keep away from drafts and flammable materials<br>
+                        • Never leave burning candle unattended<br>
+                        • Extinguish by dipping wick in wax, not blowing</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What is your shipping policy?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer free shipping on orders above ₹999. Standard shipping takes 3-5 business days. Express shipping (1-2 days) is available for an additional charge. All orders are carefully packaged to ensure your candles arrive safely.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Do you offer gift wrapping?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! We offer beautiful gift wrapping for ₹50. You can add this option at checkout along with a personalized gift message.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What is your return policy?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We offer a 7-day return policy for unopened candles in original packaging. If you're not satisfied, contact us within 7 days of delivery for a full refund or exchange.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Shipping Information Section -->
+    <section class="shipping-section">
+        <div class="container">
+            <h2 class="section-title">Shipping & Delivery</h2>
+            <p class="pan-india-badge">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Pan India Delivery Available</span>
+            </p>
+            <div class="shipping-grid">
+                <div class="shipping-card">
+                    <div class="shipping-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Free Shipping</h3>
+                    <p>On orders above ₹999</p>
+                </div>
+                <div class="shipping-card">
+                    <div class="shipping-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Standard Delivery</h3>
+                    <p>3-5 business days</p>
+                </div>
+                <div class="shipping-card">
+                    <div class="shipping-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Express Delivery</h3>
+                    <p>1-2 business days (extra charge)</p>
+                </div>
+                <div class="shipping-card">
+                    <div class="shipping-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <h3>Secure Packaging</h3>
+                    <p>All items carefully packed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Order Tracking Section -->
+    <section class="tracking-section">
+        <div class="container">
+            <div class="tracking-container">
+                <h2 class="tracking-title">Track Your Order</h2>
+                <p class="tracking-subtitle">Enter your order ID or tracking number to check the status of your order</p>
+                <div class="tracking-input-wrapper">
+                    <input type="text" id="trackingNumber" class="tracking-input" placeholder="Enter Order ID or Tracking Number" required>
+                    <button type="button" class="btn-track" id="trackOrderBtn">
+                        <i class="fas fa-search"></i> Track Order
+                    </button>
+                </div>
+                <div class="tracking-result" id="trackingResult" style="display: none;">
+                    <div class="tracking-status-header">
+                        <h3>Order Status</h3>
+                        <span class="order-id-display" id="orderIdDisplay"></span>
+                    </div>
+                    <div class="tracking-timeline" id="trackingTimeline">
+                        <!-- Tracking steps will be added here dynamically -->
+                    </div>
+                </div>
+                <div class="tracking-help">
+                    <p><i class="fas fa-info-circle"></i> Can't find your order? Contact us at <a href="mailto:shubhangisingh260@gmail.com">shubhangisingh260@gmail.com</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="section-subtitle">We'd love to hear from you!</p>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon-wrapper">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email</h3>
+                        <a href="mailto:shubhangisingh260@gmail.com">shubhangisingh260@gmail.com</a>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" id="contactName" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="contactEmail" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="contactMessage" placeholder="Your Message" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recently Viewed Products -->
+    <section class="recently-viewed-section" id="recentlyViewedSection" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Recently Viewed</h2>
+            <div class="products-grid" id="recentlyViewedGrid">
+                <!-- Recently viewed products will be added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Candlyy by Shubhangi</h3>
+                    <p>Handcrafted candles made with love and care by Shubhangi</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/surbhi_ii" target="_blank" title="Follow us on Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com" target="_blank" title="Follow us on Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="https://www.twitter.com" target="_blank" title="Follow us on Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.pinterest.com" target="_blank" title="Follow us on Pinterest"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to get updates on new products and special offers</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email" required>
+                        <button type="submit" class="btn btn-primary">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Candlyy by Shubhangi. All rights reserved.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">Handcrafted with love by Shubhangi</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- Product Comparison Modal -->
+    <div class="comparison-modal" id="comparisonModal">
+        <div class="comparison-overlay" onclick="closeComparisonModal()"></div>
+        <div class="comparison-content">
+            <div class="comparison-header">
+                <h2>Compare Products</h2>
+                <button class="comparison-close" onclick="closeComparisonModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="comparison-table-container" id="comparisonTableContainer">
+                <!-- Comparison table will be generated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Bar (Sticky Footer) -->
+    <div class="comparison-bar" id="comparisonBar" style="display: none;">
+        <div class="comparison-bar-content">
+            <div class="comparison-bar-items" id="comparisonBarItems">
+                <!-- Selected products will be shown here -->
+            </div>
+            <div class="comparison-bar-actions">
+                <button class="comparison-clear-btn" onclick="clearComparison()">
+                    <i class="fas fa-trash"></i> Clear All
+                </button>
+                <button class="comparison-view-btn" onclick="openComparisonModal()">
+                    <i class="fas fa-balance-scale"></i> Compare (<span id="comparisonCount">0</span>)
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
+
